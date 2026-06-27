@@ -87,7 +87,7 @@ public class EmailGeneratorService {
         Your task is to generate ONLY a professional email reply.
         
         Rules:
-        1. Return only the email reply.
+        1. Return only the email reply Donot give subject again in reply.
         2. Do NOT explain your reasoning.
         3. Do NOT provide multiple options.
         4. Do NOT say things like "Here are three options", "Use this if...", or "Since this is an automated email...".
@@ -101,8 +101,10 @@ public class EmailGeneratorService {
         """);
 
         prompt.append("Generate a professional email reply for following email ");
-        if(emailRequest.getTone()!=null || emailRequest.getTone().length()>0){
+        if(emailRequest.getTone()!=null && emailRequest.getTone().length()>0){
             prompt.append("Use a ").append(emailRequest.getTone()).append(" tone\n");
+        }else{
+            prompt.append("Use Professional tone ");
         }
         prompt.append("Original Email : \n").append(emailRequest.getEmailContent());
 
